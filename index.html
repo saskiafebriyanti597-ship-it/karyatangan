@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karya Tangan — E-Commerce Produk Kreatif SMK Muhammadiyah Majenang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f294a;
+      --navy-dark: #091a30;
+      --navy-soft: #eef3f9;
+      --gold: #f4b400;
+      --gold-dark: #d49b00;
+      --gold-soft: #fff8e1;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #182230;
+      --muted: #5c6b7f;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(15, 41, 74, 0.07);
+      --shadow-lg: 0 20px 45px rgba(15, 41, 74, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.8rem;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy), #1e4b82);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 16px rgba(15, 41, 74, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--navy);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .cart-btn:hover {
+      background: #173b69;
+      transform: translateY(-1px);
+    }
+
+    .cart-count {
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-size: 0.75rem;
+      font-weight: 800;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      padding: 0 5px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--navy-soft);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 64px;
+      background:
+        radial-gradient(circle at 88% 15%, rgba(244, 180, 0, 0.18), transparent 36%),
+        radial-gradient(circle at 12% 85%, rgba(15, 41, 74, 0.08), transparent 42%),
+        linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 155, 0, 0.35);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: #b87d00;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 24px;
+      max-width: 58ch;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 13px 22px;
+      border-radius: 12px;
+      border: none;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--navy);
+      background: var(--navy-soft);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(15, 41, 74, 0.04);
+    }
+
+    .stat-num {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--navy);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Hero Showcase Card */
+    .hero-card {
+      background: linear-gradient(155deg, var(--navy) 0%, #163a66 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(244, 180, 0, 0.14);
+      right: -50px;
+      bottom: -50px;
+    }
+
+    .hero-card-tag {
+      display: inline-block;
+      background: rgba(244, 180, 0, 0.2);
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .hero-card p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    .jurusan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .jurusan-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+
+    .jurusan-code {
+      font-weight: 800;
+      color: var(--gold);
+      margin-right: 6px;
+    }
+
+    .jurusan-pill {
+      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #b87d00;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 52ch;
+      font-size: 0.94rem;
+    }
+
+    /* Filter & Search Bar */
+    .catalog-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      background: #fff;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 41, 74, 0.03);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-tab.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 230px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--navy);
+    }
+
+    /* Add Product Panel */
+    .add-product-panel {
+      background: #fff;
+      border: 1.5px dashed #94a3b8;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .add-product-panel.open {
+      display: block;
+    }
+
+    .add-product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .product-thumb {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #eef2f6;
+      overflow: hidden;
+    }
+
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .jurusan-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 41, 74, 0.88);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      z-index: 2;
+    }
+
+    .stock-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+
+    .product-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-category {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .product-desc {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .spec-list {
+      list-style: none;
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .spec-list li {
+      padding: 2px 0;
+      display: flex;
+      gap: 6px;
+    }
+
+    .variant-row {
+      margin-bottom: 14px;
+    }
+
+    .variant-row label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .variant-row select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .product-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .price-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .price-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .card-btns {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn-add {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-add:hover {
+      background: var(--gold-dark);
+      color: var(--navy-dark);
+    }
+
+    .btn-delete-prod {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-delete-prod:hover {
+      background: #fecaca;
+    }
+
+    /* Quality & Flow Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .info-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(15, 41, 74, 0.04);
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 155, 0, 0.35);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+
+    .info-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .info-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Profile & Team Section */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .vm-box {
+      background: var(--navy-soft);
+      border-left: 4px solid var(--navy);
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+
+    .vm-box strong {
+      color: var(--navy);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .team-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .team-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+
+    .role-tag {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    /* Direct Order Form Section */
+    .order-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    .wa-preview {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 0.82rem;
+      white-space: pre-line;
+      color: #14532d;
+      min-height: 220px;
+      margin-bottom: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 26, 48, 0.55);
+      z-index: 120;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: min(420px, 100%);
+      background: #fff;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-head h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .close-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      padding: 18px 20px;
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--bg);
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+
+    .cart-item-variant {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 3px 0 8px;
+    }
+
+    .cart-item-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 8px;
+    }
+
+    .qty-ctrl button {
+      border: none;
+      background: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      color: var(--navy);
+      padding: 2px 4px;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .drawer-foot {
+      padding: 18px 20px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.82);
+      padding: 40px 0 24px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    footer h4 {
+      color: var(--gold);
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    footer p,
+    footer li {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.78);
+      list-style: none;
+      margin-bottom: 6px;
+    }
+
+    .footer-bottom {
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--navy);
+      color: #fff;
+      border: 1px solid rgba(244, 180, 0, 0.5);
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      z-index: 150;
+      opacity: 0;
+      transition: all 0.28s ease;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .profile-grid,
+      .order-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: grid;
+        place-items: center;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-badge">★ Ujian Praktik PKK • Kelas 12 RPL 3 — SMK Muhammadiyah Majenang</span>
+      <span>Admin / WA: <strong>0838-2292-7176</strong> • Majenang, Kab. Cilacap</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <div class="brand-mark">KT</div>
+        <div>
+          <div class="brand-title">Karya Tangan</div>
+          <div class="brand-sub">SMK Muhammadiyah Majenang</div>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#katalog">Katalog Produk</a></li>
+        <li><a href="#alur-qc">Alur &amp; QC</a></li>
+        <li><a href="#profil">Profil &amp; Tim</a></li>
+        <li><a href="#pesan-langsung">Direct Order</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="openCartBtn" type="button">
+          <span>Keranjang</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">Etalase Digital Lintas Kompetensi Keahlian</div>
+        <h1>Karya Nyata Siswa Vokasi dalam <span>Satu Toko Online</span></h1>
+        <p>
+          Platform e-commerce <strong>Karya Tangan</strong> menghimpun produk kreatif dan tepat guna dari
+          siswa <strong>SMK Muhammadiyah Majenang</strong>—mulai dari mesin pencacah rumput (TITL), kaos sablon DTF (DKV),
+          hingga hiasan dinding besi (TKR)—dengan pemesanan langsung terhubung ke admin.
+        </p>
+        <div class="hero-cta">
+          <a href="#katalog" class="btn-primary">Jelajahi Katalog Produk</a>
+          <a href="#pesan-langsung" class="btn-secondary">Pesan Langsung (WA)</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-num" id="statJurusan">3 Jurusan</div>
+            <div class="stat-label">TITL, DKV &amp; TKR</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statProduk">3 Produk</div>
+            <div class="stat-label">Katalog Aktif</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">Direct WA</div>
+            <div class="stat-label">Konfirmasi Cepat</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <span class="hero-card-tag">Kolaborasi Vokasi SMK MUMA</span>
+        <h2>Produk Unggulan Lintas Jurusan</h2>
+        <p>Setiap produk dikerjakan sesuai kompetensi keahlian dan melalui pengecekan kualitas sebelum diserahkan.</p>
+        <div class="jurusan-list">
+          <div class="jurusan-item">
+            <div><span class="jurusan-code">TITL</span> Mesin Pencacah Rumput</div>
+            <span class="jurusan-pill">Peternakan</span>
+          </div>
+          <div class="jurusan-item">
+            <div><span class="jurusan-code">DKV</span> Kaos Sablon DTF</div>
+            <span class="jurusan-pill">Fesyen &amp; Custom</span>
+          </div>
+          <div class="jurusan-item">
+            <div><span class="jurusan-code">TKR</span> Hiasan Dinding Besi</div>
+            <span class="jurusan-pill">Dekorasi Industrial</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <section id="katalog">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Katalog Terpadu</div>
+          <h2 class="section-title">Produk Unggulan Karya Tangan</h2>
+        </div>
+        <p class="section-desc">
+          Pilih kategori jurusan, tambah produk baru, atau hapus produk langsung dari katalog.
+        </p>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="filter-tabs" role="tablist" aria-label="Filter Jurusan">
+          <button class="filter-tab active" data-filter="ALL" type="button">Semua Produk</button>
+          <button class="filter-tab" data-filter="TITL" type="button">TITL (Mesin Cacah)</button>
+          <button class="filter-tab" data-filter="DKV" type="button">DKV (Kaos DTF)</button>
+          <button class="filter-tab" data-filter="TKR" type="button">TKR (Hiasan Besi)</button>
+        </div>
+        <div class="controls-right">
+          <div class="search-box">
+            <input type="search" id="searchInput" placeholder="Cari produk, bahan, atau kebutuhan..." />
+          </div>
+          <button class="btn-primary" id="toggleAddProductBtn" type="button">+ Tambah Produk</button>
+        </div>
+      </div>
+
+      <!-- Form Tambah Produk -->
+      <div class="add-product-panel" id="addProductPanel">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <h3 style="font-size:1rem; font-weight:800; color:var(--navy);">Tambah Produk Baru ke Katalog</h3>
+          <button type="button" class="btn-secondary" id="resetDefaultProductsBtn" style="padding:6px 12px; font-size:0.78rem;">
+            Reset Katalog Awal
+          </button>
+        </div>
+        <form id="addProductForm">
+          <div class="add-product-grid">
+            <div class="form-group">
+              <label for="newTitle">Nama Produk *</label>
+              <input type="text" id="newTitle" required placeholder="Contoh: Rak Dinding Besi Minimalis" />
+            </div>
+            <div class="form-group">
+              <label for="newJurusan">Jurusan Pengampu *</label>
+              <select id="newJurusan" required>
+                <option value="TITL">TITL (Teknik Instalasi Tenaga Listrik)</option>
+                <option value="DKV">DKV (Desain Komunikasi Visual)</option>
+                <option value="TKR">TKR (Teknik Kendaraan Ringan)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="newCategory">Kategori</label>
+              <input type="text" id="newCategory" placeholder="Contoh: Dekorasi &amp; Kerajinan" />
+            </div>
+            <div class="form-group">
+              <label for="newPrice">Harga (Rp) *</label>
+              <input type="number" id="newPrice" required min="1000" step="500" placeholder="Contoh: 120000" />
+            </div>
+            <div class="form-group">
+              <label for="newStock">Status Ketersediaan</label>
+              <input type="text" id="newStock" value="Tersedia / Custom" />
+            </div>
+            <div class="form-group">
+              <label for="newImageFile">Upload Foto Produk (Opsional)</label>
+              <input type="file" id="newImageFile" accept="image/*" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="newDesc">Deskripsi Singkat *</label>
+            <textarea id="newDesc" rows="2" required placeholder="Jelaskan fungsi, bahan, dan keunggulan produk..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="newVariants">Varian / Ukuran (pisahkan dengan koma)</label>
+            <input type="text" id="newVariants" value="Standar, Custom" />
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn-primary">Simpan Produk ke Katalog</button>
+            <button type="button" class="btn-secondary" id="cancelAddProductBtn">Batal</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- Alur Pemesanan & Standar QC -->
+  <section id="alur-qc">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Operasional &amp; Jaminan Mutu</div>
+          <h2 class="section-title">Alur Pemesanan &amp; Standar Kualitas</h2>
+        </div>
+        <p class="section-desc">
+          Dirancang agar praktis bagi pembeli sekaligus menjaga keamanan, kerapian, dan ketepatan produk.
+        </p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="step-num">01</div>
+          <h3>Pilih Produk &amp; Varian</h3>
+          <p>Telusuri katalog lintas jurusan, tentukan spesifikasi/ukuran, lalu tambahkan ke keranjang atau form order.</p>
+        </div>
+        <div class="info-card">
+          <div class="step-num">02</div>
+          <h3>Quality Control (QC)</h3>
+          <p>Uji keamanan listrik &amp; mata pisau (TITL), ketajaman press DTF (DKV), serta las &amp; cat anti-karat (TKR).</p>
+        </div>
+        <div class="info-card">
+          <div class="step-num">03</div>
+          <h3>Konfirmasi &amp; Pembayaran</h3>
+          <p>Terhubung ke admin WhatsApp untuk kepastian stok, jadwal pengerjaan custom, dan metode pembayaran.</p>
+        </div>
+        <div class="info-card">
+          <div class="step-num">04</div>
+          <h3>Pengemasan &amp; Pengiriman</h3>
+          <p>Dikemas aman sesuai karakter barang untuk pengiriman ekspedisi, antar area, atau ambil di sekolah.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profil Usaha & Tim -->
+  <section id="profil">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Profil Proyek PKK</div>
+          <h2 class="section-title">Identitas Usaha &amp; Struktur Tim</h2>
+        </div>
+        <p class="section-desc">
+          Disusun untuk memenuhi tugas ujian praktik Kreativitas Inovasi Kewirausahaan / PKK kelas 12 RPL 3.
+        </p>
+      </div>
+
+      <div class="profile-grid">
+        <div class="panel">
+          <h3>Visi, Misi &amp; Identitas Platform</h3>
+          <div class="vm-box">
+            <strong>Visi</strong>
+            Menjadi platform e-commerce kebanggaan siswa SMK Muhammadiyah Majenang yang kreatif, inovatif, dan terpercaya dalam memasarkan produk hasil karya vokasi ke masyarakat luas.
+          </div>
+          <div class="vm-box">
+            <strong>Misi</strong>
+            Menghadirkan etalase digital yang informatif dan praktis, memasarkan produk unggulan TITL, DKV, dan TKR secara terpadu, menjaga standar kualitas &amp; pengemasan, serta menumbuhkan jiwa kewirausahaan lintas jurusan.
+          </div>
+          <p style="font-size: 0.86rem; color: var(--muted);">
+            <strong>Lokasi:</strong> Jl. Raya Padangjaya No. 261, Kel. Padangjaya, Kec. Majenang, Kab. Cilacap, Jawa Tengah 53257.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h3>Pembimbing &amp; Tim Penyusun (12 RPL 3)</h3>
+          <ul class="team-list">
+            <li>
+              <span><strong>Ibu Winggar Fatma Asih, S.Kom.</strong></span>
+              <span class="role-tag">Guru Pengampu PKK</span>
+            </li>
+            <li>
+              <span><strong>Bapak Ahmad Syarifudin, S.Kom, S.Pd.I, M.M.</strong></span>
+              <span class="role-tag">Kepala Sekolah</span>
+            </li>
+            <li>
+              <span><strong>Riska Meilani</strong></span>
+              <span class="role-tag">Ketua &amp; Admin WA</span>
+            </li>
+            <li>
+              <span><strong>Safira Kaila Nur Hasanah</strong></span>
+              <span class="role-tag">Tim 12 RPL 3</span>
+            </li>
+            <li>
+              <span><strong>Sahrul Umam</strong></span>
+              <span class="role-tag">Tim 12 RPL 3</span>
+            </li>
+            <li>
+              <span><strong>Saskia Febriyanti</strong></span>
+              <span class="role-tag">Tim 12 RPL 3</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Order Section -->
+  <section id="pesan-langsung">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Direct Order WhatsApp</div>
+          <h2 class="section-title">Formulir Pemesanan Cepat</h2>
+        </div>
+        <p class="section-desc">
+          Isi detail pesanan Anda atau muat item dari keranjang, lalu kirim otomatis ke WhatsApp admin <strong>0838-2292-7176</strong>.
+        </p>
+      </div>
+
+      <div class="order-section">
+        <div class="order-grid">
+          <form id="directOrderForm">
+            <div class="form-group">
+              <label for="buyerName">Nama Lengkap Pembeli *</label>
+              <input type="text" id="buyerName" required placeholder="Contoh: Budi Santoso" />
+            </div>
+            <div class="form-group">
+              <label for="buyerPhone">Nomor WhatsApp Pembeli *</label>
+              <input type="tel" id="buyerPhone" required placeholder="Contoh: 0812-3456-7890" />
+            </div>
+            <div class="form-group">
+              <label for="deliveryMethod">Metode Pengambilan / Pengiriman</label>
+              <select id="deliveryMethod">
+                <option value="Ambil Langsung di SMK Muhammadiyah Majenang">Ambil Langsung di SMK Muhammadiyah Majenang</option>
+                <option value="Diantar Area Majenang & Sekitarnya">Diantar Area Majenang &amp; Sekitarnya</option>
+                <option value="Pengiriman Ekspedisi">Pengiriman Ekspedisi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="paymentMethod">Rencana Pembayaran</label>
+              <select id="paymentMethod">
+                <option value="Transfer Bank / QRIS">Transfer Bank / QRIS</option>
+                <option value="Tunai / COD (Sesuai Kesepakatan)">Tunai / COD (Sesuai Kesepakatan)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="orderNotes">Rincian Pesanan / Catatan Custom</label>
+              <textarea id="orderNotes" rows="3" placeholder="Tuliskan produk, ukuran/variasi, atau catatan desain/pesanan khusus..."></textarea>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn-secondary" id="loadCartBtn">Muat dari Keranjang</button>
+              <button type="submit" class="btn-primary">Kirim Pesanan ke WhatsApp</button>
+            </div>
+          </form>
+
+          <div>
+            <label style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--navy); margin-bottom: 6px;">
+              Pratinjau Pesan WhatsApp Otomatis
+            </label>
+            <div class="wa-preview" id="waPreview"></div>
+            <p style="font-size: 0.78rem; color: var(--muted);">
+              Catatan: Harga katalog merupakan estimasi awal proyek PKK dan akan dikonfirmasi bersama admin sebelum pembayaran.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop">
+    <aside class="drawer" aria-label="Keranjang Belanja">
+      <div class="drawer-head">
+        <h3>Keranjang Belanja</h3>
+        <button class="close-btn" id="closeCartBtn" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <div class="drawer-body" id="cartItemsContainer"></div>
+      <div class="drawer-foot">
+        <div class="total-row">
+          <span>Estimasi Total</span>
+          <span id="cartTotal">Rp0</span>
+        </div>
+        <button class="btn-primary" id="checkoutCartBtn" type="button" style="width: 100%;">
+          Lanjut ke Formulir Direct Order
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Karya Tangan — SMK MUMA</h4>
+          <p>
+            Website e-commerce terpadu hasil pengembangan siswa <strong>12 RPL 3</strong> untuk memasarkan produk kreatif lintas jurusan SMK Muhammadiyah Majenang.
+          </p>
+        </div>
+        <div>
+          <h4>Kontak &amp; Lokasi</h4>
+          <p>Jl. Raya Padangjaya No. 261, Kel. Padangjaya, Kec. Majenang, Kab. Cilacap, Jawa Tengah 53257</p>
+          <p>Admin / WhatsApp: <strong>0838-2292-7176</strong></p>
+        </div>
+        <div>
+          <h4>Produk Lintas Jurusan</h4>
+          <ul>
+            <li>• Mesin Pencacah Rumput (TITL)</li>
+            <li>• Kaos Sablon DTF (DKV)</li>
+            <li>• Hiasan Dinding Besi (TKR)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Karya Tangan • 12 RPL 3 SMK Muhammadiyah Majenang</span>
+        <span>Tugas Ujian Praktik PKK</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const WA_ADMIN = "6283822927176";
+    const STORAGE_KEY = "karya_tangan_products_v1";
+
+    const JURUSAN_MAP = {
+      TITL: "Teknik Instalasi Tenaga Listrik",
+      DKV: "Desain Komunikasi Visual",
+      TKR: "Teknik Kendaraan Ringan"
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "mesin-cacah-titl",
+        jurusan: "TITL",
+        image: "mesin pencacah rumput listrik.jpg.jpeg",
+        fallbackSvg: makePlaceholderSvg("TITL • Mesin Cacah", "#0f294a", "#f4b400"),
+        title: "Mesin Pencacah Rumput Tepat Guna",
+        category: "Alat Peternakan & Pertanian",
+        price: 1450000,
+        stock: "Tersedia / Pre-Order",
+        desc: "Alat bantu pencacah rumput dan pakan ternak dengan sistem kelistrikan serta mekanik tepat guna untuk mempercepat penyiapan pakan.",
+        specs: [
+          "Rangka kokoh & hasil cacahan lebih seragam",
+          "Uji keamanan komponen listrik & ketajaman pisau",
+          "Cocok untuk peternak, petani, & warga sekitar"
+        ],
+        variants: [
+          "Unit Standar Siap Uji Coba",
+          "Unit + Panduan Penggunaan & Perawatan"
+        ]
+      },
+      {
+        id: "kaos-dtf-dkv",
+        jurusan: "DKV",
+        image: "kaos-dewasa-custom-DTF.webp",
+        fallbackSvg: makePlaceholderSvg("DKV • Kaos DTF", "#4a1d6e", "#f4b400"),
+        title: "Kaos Sablon DTF (Direct Transfer Film)",
+        category: "Fesyen Kasual & Custom",
+        price: 75000,
+        stock: "Ready & Custom",
+        desc: "Kaos dengan desain grafis kreatif dan warna cetak tajam menggunakan teknik sablon DTF untuk pemakaian harian, komunitas, maupun pesanan khusus.",
+        specs: [
+          "Warna cetak tajam & detail hasil desain DKV",
+          "Bisa desain katalog atau custom komunitas/event",
+          "Dilengkapi info perawatan agar sablon lebih awet"
+        ],
+        variants: [
+          "Ukuran S — Desain Katalog",
+          "Ukuran M — Desain Katalog",
+          "Ukuran L — Desain Katalog",
+          "Ukuran XL — Desain Katalog",
+          "Custom Desain (Komunitas / Event)"
+        ]
+      },
+      {
+        id: "hiasan-besi-tkr",
+        jurusan: "TKR",
+        image: "hiasan dinding besi.jpg.jpeg",
+        fallbackSvg: makePlaceholderSvg("TKR • Hiasan Besi", "#27272a", "#f4b400"),
+        title: "Hiasan Dinding dari Besi Industrial",
+        category: "Dekorasi Interior & Eksterior",
+        price: 115000,
+        stock: "Tersedia / Custom",
+        desc: "Produk dekorasi dinding berbahan besi yang dibentuk dan dirakit melalui keterampilan pengerjaan logam serta pengelasan yang kokoh.",
+        specs: [
+          "Gaya industrial/artistik & konstruksi tahan lama",
+          "Sambungan las dihaluskan & cat anti-karat rapi",
+          "Cocok untuk rumah, kafe/kedai, maupun ruang kerja"
+        ],
+        variants: [
+          "Model Rak & Geometris Besi",
+          "Model Dekorasi Dinding Minimalis",
+          "Custom Ukuran / Model (Kafe & Ruang Kerja)"
+        ]
+      }
+    ];
+
+    function makePlaceholderSvg(label, bg, accent) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+        <rect width="600" height="400" fill="${bg}"/>
+        <circle cx="510" cy="70" r="95" fill="${accent}" fill-opacity="0.16"/>
+        <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="bold">${label}</text>
+        <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="${accent}" font-family="sans-serif" font-size="16">Karya Tangan • SMK Muhammadiyah Majenang</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function loadProducts() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return structuredClone(DEFAULT_PRODUCTS);
+    }
+
+    function saveProducts() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+      } catch (e) {}
+    }
+
+    let products = loadProducts();
+    let activeFilter = "ALL";
+    let searchQuery = "";
+    let cart = [];
+    let uploadedImageDataUrl = "";
+
+    const productGrid = document.getElementById("productGrid");
+    const statProduk = document.getElementById("statProduk");
+    const cartCount = document.getElementById("cartCount");
+    const cartBackdrop = document.getElementById("cartBackdrop");
+    const cartItemsContainer = document.getElementById("cartItemsContainer");
+    const cartTotal = document.getElementById("cartTotal");
+    const waPreview = document.getElementById("waPreview");
+    const toast = document.getElementById("toast");
+    const addProductPanel = document.getElementById("addProductPanel");
+    const addProductForm = document.getElementById("addProductForm");
+
+    function formatRupiah(num) {
+      return "Rp" + Number(num || 0).toLocaleString("id-ID");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function renderProducts() {
+      statProduk.textContent = `${products.length} Produk`;
+
+      const filtered = products.filter((item) => {
+        const jName = JURUSAN_MAP[item.jurusan] || item.jurusan;
+        const matchJurusan = activeFilter === "ALL" || item.jurusan === activeFilter;
+        const hay = `${item.title} ${item.jurusan} ${jName} ${item.category} ${item.desc}`.toLowerCase();
+        const matchSearch = hay.includes(searchQuery.toLowerCase().trim());
+        return matchJurusan && matchSearch;
+      });
+
+      if (!filtered.length) {
+        productGrid.innerHTML = `
+          <div style="grid-column: 1 / -1; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 32px; text-align: center; color: var(--muted);">
+            Produk tidak ditemukan. Coba kata kunci lain, ubah filter, atau klik <strong>+ Tambah Produk</strong>.
+          </div>`;
+        return;
+      }
+
+      productGrid.innerHTML = filtered
+        .map((p) => {
+          const jName = JURUSAN_MAP[p.jurusan] || p.jurusan;
+          const imgSrc = p.image || makePlaceholderSvg(`${p.jurusan} • ${p.title}`, "#0f294a", "#f4b400");
+          const fallback = p.fallbackSvg || makePlaceholderSvg(`${p.jurusan} • ${p.title}`, "#0f294a", "#f4b400");
+          const variants = Array.isArray(p.variants) && p.variants.length ? p.variants : ["Standar"];
+
+          return `
+            <article class="product-card">
+              <div class="product-thumb">
+                <span class="jurusan-badge">${escapeHtml(p.jurusan)} • ${escapeHtml(jName)}</span>
+                <span class="stock-badge">${escapeHtml(p.stock || "Tersedia")}</span>
+                <img
+                  src="${escapeHtml(imgSrc)}"
+                  alt="${escapeHtml(p.title)}"
+                  onerror="this.onerror=null; this.src='${escapeHtml(fallback)}';"
+                />
+              </div>
+              <div class="product-body">
+                <div class="product-category">${escapeHtml(p.category || "Produk Karya Tangan")}</div>
+                <h3 class="product-title">${escapeHtml(p.title)}</h3>
+                <p class="product-desc">${escapeHtml(p.desc)}</p>
+                <ul class="spec-list">
+                  ${(p.specs || []).map((s) => `<li>✓ <span>${escapeHtml(s)}</span></li>`).join("")}
+                </ul>
+                <div class="variant-row">
+                  <label for="var-${escapeHtml(p.id)}">Pilih Varian / Ukuran</label>
+                  <select id="var-${escapeHtml(p.id)}">
+                    ${variants.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="product-footer">
+                  <div>
+                    <div class="price-label">Estimasi Harga</div>
+                    <div class="price-val">${formatRupiah(p.price)}</div>
+                  </div>
+                  <div class="card-btns">
+                    <button class="btn-add" type="button" onclick="addToCart('${escapeHtml(p.id)}')">+ Keranjang</button>
+                    <button class="btn-delete-prod" type="button" onclick="deleteProduct('${escapeHtml(p.id)}')" title="Hapus produk">Hapus</button>
+                  </div>
+                </div>
+              </div>
+            </article>`;
+        })
+        .join("");
+    }
+
+    function deleteProduct(productId) {
+      const target = products.find((p) => p.id === productId);
+      if (!target) return;
+      if (!confirm(`Hapus produk "${target.title}" dari katalog?`)) return;
+
+      products = products.filter((p) => p.id !== productId);
+      cart = cart.filter((c) => c.id !== productId);
+      saveProducts();
+      renderProducts();
+      updateCartUI();
+      updatePreview();
+      showToast(`Produk "${target.title}" dihapus dari katalog`);
+    }
+
+    document.getElementById("newImageFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) {
+        uploadedImageDataUrl = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedImageDataUrl = String(reader.result || "");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    addProductForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("newTitle").value.trim();
+      const jurusan = document.getElementById("newJurusan").value;
+      const category = document.getElementById("newCategory").value.trim() || "Produk Kreatif Siswa";
+      const price = Number(document.getElementById("newPrice").value);
+      const stock = document.getElementById("newStock").value.trim() || "Tersedia";
+      const desc = document.getElementById("newDesc").value.trim();
+      const variantsRaw = document.getElementById("newVariants").value.trim();
+      const variants = variantsRaw
+        ? variantsRaw.split(",").map((s) => s.trim()).filter(Boolean)
+        : ["Standar"];
+
+      if (!title || !desc || !price) return;
+
+      const newId = `prod-${Date.now()}`;
+      products.unshift({
+        id: newId,
+        jurusan,
+        image: uploadedImageDataUrl || makePlaceholderSvg(`${jurusan} • ${title}`, "#0f294a", "#f4b400"),
+        fallbackSvg: makePlaceholderSvg(`${jurusan} • ${title}`, "#0f294a", "#f4b400"),
+        title,
+        category,
+        price,
+        stock,
+        desc,
+        specs: [
+          `Diproduksi oleh tim / kompetensi ${jurusan} SMK Muhammadiyah Majenang`,
+          "Melewati pengecekan kualitas & kerapian sebelum diserahkan"
+        ],
+        variants
+      });
+
+      saveProducts();
+      renderProducts();
+      addProductForm.reset();
+      document.getElementById("newStock").value = "Tersedia / Custom";
+      document.getElementById("newVariants").value = "Standar, Custom";
+      uploadedImageDataUrl = "";
+      addProductPanel.classList.remove("open");
+      showToast(`Produk "${title}" berhasil ditambahkan`);
+    });
+
+    document.getElementById("toggleAddProductBtn").addEventListener("click", () => {
+      addProductPanel.classList.toggle("open");
+    });
+
+    document.getElementById("cancelAddProductBtn").addEventListener("click", () => {
+      addProductPanel.classList.remove("open");
+    });
+
+    document.getElementById("resetDefaultProductsBtn").addEventListener("click", () => {
+      if (!confirm("Kembalikan katalog ke 3 produk bawaan proposal Karya Tangan?")) return;
+      products = structuredClone(DEFAULT_PRODUCTS);
+      cart = [];
+      saveProducts();
+      renderProducts();
+      updateCartUI();
+      updatePreview();
+      showToast("Katalog dikembalikan ke data awal");
+    });
+
+    function addToCart(productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+      const selectEl = document.getElementById(`var-${productId}`);
+      const variant = selectEl ? selectEl.value : (product.variants?.[0] || "Standar");
+
+      const existing = cart.find((item) => item.id === product.id && item.variant === variant);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          jurusan: product.jurusan,
+          title: product.title,
+          variant,
+          price: product.price,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      updatePreview();
+      showToast(`Ditambahkan: ${product.title}`);
+    }
+
+    function changeQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+      updatePreview();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+      updatePreview();
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      cartCount.textContent = totalQty;
+      cartTotal.textContent = formatRupiah(totalPrice);
+
+      if (!cart.length) {
+        cartItemsContainer.innerHTML = `
+          <div style="text-align: center; color: var(--muted); padding: 40px 12px; font-size: 0.9rem;">
+            Keranjang masih kosong. Silakan pilih produk dari katalog Karya Tangan.
+          </div>`;
+        return;
+      }
+
+      cartItemsContainer.innerHTML = cart
+        .map(
+          (item, idx) => `
+          <div class="cart-item">
+            <div class="cart-item-top">
+              <span>[${escapeHtml(item.jurusan)}] ${escapeHtml(item.title)}</span>
+              <span>${formatRupiah(item.price * item.qty)}</span>
+            </div>
+            <div class="cart-item-variant">Varian: ${escapeHtml(item.variant)}</div>
+            <div class="cart-item-bottom">
+              <div class="qty-ctrl">
+                <button type="button" onclick="changeQty(${idx}, -1)">-</button>
+                <span>${item.qty}</span>
+                <button type="button" onclick="changeQty(${idx}, 1)">+</button>
+              </div>
+              <button class="remove-btn" type="button" onclick="removeCartItem(${idx})">Hapus</button>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    function buildWhatsAppMessage() {
+      const name = document.getElementById("buyerName").value.trim() || "[Nama Pembeli]";
+      const phone = document.getElementById("buyerPhone").value.trim() || "[No. WA Pembeli]";
+      const delivery = document.getElementById("deliveryMethod").value;
+      const payment = document.getElementById("paymentMethod").value;
+      const notes = document.getElementById("orderNotes").value.trim();
+
+      let lines = [
+        "Halo Admin KARYA TANGAN (SMK Muhammadiyah Majenang), saya ingin memesan produk:",
+        ""
+      ];
+
+      if (cart.length) {
+        cart.forEach((item, i) => {
+          lines.push(`${i + 1}. [${item.jurusan}] ${item.title} (${item.variant}) x${item.qty} = ${formatRupiah(item.price * item.qty)}`);
+        });
+        const subtotal = cart.reduce((s, it) => s + it.price * it.qty, 0);
+        lines.push(`Estimasi Subtotal: ${formatRupiah(subtotal)}`);
+        lines.push("");
+      }
+
+      lines.push(`Nama: ${name}`);
+      lines.push(`No. WA: ${phone}`);
+      lines.push(`Pengambilan/Pengiriman: ${delivery}`);
+      lines.push(`Metode Pembayaran: ${payment}`);
+      if (notes) {
+        lines.push(`Catatan/Custom: ${notes}`);
+      }
+      lines.push("");
+      lines.push("Mohon informasi ketersediaan, total biaya, dan konfirmasi pesanan. Terima kasih.");
+      return lines.join("\n");
+    }
+
+    function updatePreview() {
+      waPreview.textContent = buildWhatsAppMessage();
+    }
+
+    document.querySelectorAll(".filter-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderProducts();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      cartBackdrop.classList.add("open");
+    });
+    document.getElementById("closeCartBtn").addEventListener("click", () => {
+      cartBackdrop.classList.remove("open");
+    });
+    cartBackdrop.addEventListener("click", (e) => {
+      if (e.target === cartBackdrop) cartBackdrop.classList.remove("open");
+    });
+
+    document.getElementById("checkoutCartBtn").addEventListener("click", () => {
+      cartBackdrop.classList.remove("open");
+      updatePreview();
+      document.getElementById("pesan-langsung").scrollIntoView({ behavior: "smooth" });
+      showToast("Item keranjang siap dikirim lewat Direct Order");
+    });
+
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      document.getElementById("navLinks").classList.toggle("open");
+    });
+
+    ["buyerName", "buyerPhone", "deliveryMethod", "paymentMethod", "orderNotes"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updatePreview);
+      document.getElementById(id).addEventListener("change", updatePreview);
+    });
+
+    document.getElementById("loadCartBtn").addEventListener("click", () => {
+      if (!cart.length) {
+        showToast("Keranjang masih kosong");
+        return;
+      }
+      updatePreview();
+      showToast("Daftar keranjang dimuat ke pratinjau WA");
+    });
+
+    document.getElementById("directOrderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const msg = buildWhatsAppMessage();
+      const url = `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    renderProducts();
+    updateCartUI();
+    updatePreview();
+  </script>
+</body>
+</html>
